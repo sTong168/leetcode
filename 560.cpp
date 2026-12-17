@@ -14,24 +14,38 @@ using namespace std;
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        vector<unordered_map<int, int>> dp(nums.size());
-        int ans = 0;
-        for (int i = 0; i < nums.size(); ++i) {
-            dp[i][nums[i]]=1; // 初始化
-            if (i != 0) {
-                for (auto& it: dp[i-1]) {
-                    dp[i][it.first+nums[i]] += it.second; // 更新
-                }
+        // ====DP====
+        // vector<unordered_map<int, int>> dp(nums.size());
+        // int ans = 0;
+        // for (int i = 0; i < nums.size(); ++i) {
+        //     dp[i][nums[i]]=1; // 初始化
+        //     if (i != 0) {
+        //         for (auto& it: dp[i-1]) {
+        //             dp[i][it.first+nums[i]] += it.second; // 更新
+        //         }
+        //     }
+        //     ans += dp[i][k];
+        // }     
+        // return ans;   
+
+        // ====prefix sum====
+        int pre = 0, ans = 0;
+        unordered_map<int, int> mp;
+        mp[0] = 1;
+        for (auto& num: nums) {
+            pre += num;
+            if (mp.find(pre-k) != mp.end()) {
+                ans += mp[pre-k];
             }
-            ans += dp[i][k];
-        }     
-        return ans;   
+            ++mp[pre];
+        }
+        return ans;
     }
 };
 // @lc code=end
 int main() {
     Solution s;
-    vector<int> nums = {1};
+    vector<int> nums = {1,-1,1};
     int k = 1;
     auto ans = s.subarraySum(nums, k);
     cout << ans << endl;

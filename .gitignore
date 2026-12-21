@@ -1,6 +1,7 @@
 *
 !*/
 !*.cpp
+!*.h
 !.gitignore
 !*.bat
 !*.sh
